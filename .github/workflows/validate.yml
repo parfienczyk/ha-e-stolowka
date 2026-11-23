@@ -97,5 +97,10 @@ jobs:
         with:
           # 3.14, bo bieżące wydania HA (2026.9+) już nie wstają na 3.13.
           python-version: "3.14"
+      # Surowy import nie przechodzi przez loader HA, więc requirements
+      # z manifestu (beautifulsoup4) trzeba dołożyć ręcznie. `>=` w wersji
+      # nie może iść gołą komendą w shellu — bash bierze je za przekierowanie.
       - run: pip install homeassistant
+      - run: |
+          python -c 'import json, subprocess, sys; reqs = json.load(open("custom_components/e_stolowka/manifest.json"))["requirements"]; subprocess.check_call([sys.executable, "-m", "pip", "install", *reqs])'
       - run: python -c "import custom_components.e_stolowka"
