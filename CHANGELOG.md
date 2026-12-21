@@ -5,6 +5,8 @@ Projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
 ## [Niewydane]
 
+## [0.6.5] — 2026-12-21
+
 ### Naprawione
 
 - Wpis, w którym daty stoją przed słowem `jadlospis`
@@ -195,7 +197,8 @@ czyta listę aktualności, wybiera wpisy obejmujące dzisiejszą datę (bieżąc
 tydzień i następny) i tylko je pobiera. Obsługiwany jest układ akapitowy
 (nagłówek dnia + potrawy) oraz tabelaryczny.
 
-[Niewydane]: https://github.com/parfienczyk/ha-e-stolowka/compare/v0.6.4...HEAD
+[Niewydane]: https://github.com/parfienczyk/ha-e-stolowka/compare/v0.6.5...HEAD
+[0.6.5]: https://github.com/parfienczyk/ha-e-stolowka/compare/v0.6.4...v0.6.5
 [0.6.4]: https://github.com/parfienczyk/ha-e-stolowka/compare/v0.6.3...v0.6.4
 [0.6.3]: https://github.com/parfienczyk/ha-e-stolowka/compare/v0.6.2...v0.6.3
 [0.6.2]: https://github.com/parfienczyk/ha-e-stolowka/compare/v0.6.1...v0.6.2
