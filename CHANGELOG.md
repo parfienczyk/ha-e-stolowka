@@ -5,6 +5,13 @@ Projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
 ## [Niewydane]
 
+### Naprawione
+
+- Wpis, w którym daty stoją przed słowem `jadlospis`
+  (`211226---221226---…-jadlospis-moze-ulec-zmianie`), nie był rozpoznawany.
+  Integracja kończyła się błędem „Żadna ze stron … nie zawiera wpisów
+  z jadłospisem” i nie pokazywała danych.
+
 ## [0.6.4] — 2026-11-18
 
 ### Naprawione

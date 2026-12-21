@@ -32,10 +32,11 @@ _REDIRECTS = frozenset({301, 302, 303, 307, 308})
 LOGIN_MODULE = "users"
 LOGIN_ACTION = "zaloguj"
 
-# Wpis z jadłospisem: /sites/jadlospis-<tytuł>,<id>, np. jadlospis-280926-021026,
-# jadlospis-051026---091026, jadlospis-od-161126-do-201126. Słowa wokół dat
-# zależą od tytułu wpisu, więc z tytułu bierzemy tylko daty: pierwszą i ostatnią.
-_RE_MENU_LINK = re.compile(r"jadlospis([^,/?#]*),(\d+)", re.IGNORECASE)
+# Wpis z jadłospisem: /sites/<tytuł>,<id>. Słowo jadlospis i daty mogą stać
+# w dowolnej kolejności, np. jadlospis-280926-021026 albo
+# 211226---221226---...-jadlospis-moze-ulec-zmianie. Z adresu bierzemy
+# pierwszą i ostatnią datę, niezależnie od słów wokół nich.
+_RE_MENU_LINK = re.compile(r"jadlospis[^,/?#]*,(\d+)", re.IGNORECASE)
 _RE_SLUG_DATE = re.compile(r"(?<!\d)(\d{8}|\d{6})(?!\d)")
 
 _WEEKDAYS_PL = (
@@ -353,7 +354,11 @@ def find_menu_links(page: str | BeautifulSoup, base_url: str) -> list[MenuLink]:
         match = _RE_MENU_LINK.search(href)
         if match is None:
             continue
-        dates = [_slug_date(value) for value in _RE_SLUG_DATE.findall(match.group(1))]
+        # Daty mogą stać przed słowem jadlospis — tytuł wpisu ląduje w adresie
+        # w całości, więc szukamy ich w całej ścieżce, nie tylko za tym słowem.
+        dates = [
+            _slug_date(value) for value in _RE_SLUG_DATE.findall(href.split(",", 1)[0])
+        ]
         start, end = (dates[0], dates[-1]) if len(dates) >= 2 else (None, None)
         if start is None or end is None or end < start:
             # Bez tego nowy kształt tytułu wpisu po cichu cofa jadłospis o tydzień.
@@ -372,7 +377,7 @@ def find_menu_links(page: str | BeautifulSoup, base_url: str) -> list[MenuLink]:
         # Poprawiony jadłospis to nowy wpis na ten sam tydzień. Zostaje ten
         # o wyższym numerze: starszy nadpisałby poprawkę i zajął miejsce
         # następnego tygodnia.
-        post_id = int(match.group(2))
+        post_id = int(match.group(1))
         known = links.get((start, end))
         if known is None or post_id > known[0]:
             links[(start, end)] = (post_id, MenuLink(url=url, start=start, end=end))

@@ -113,6 +113,7 @@ def test_finds_menu_link_when_slug_has_word_between_dates() -> None:
         "jadlospis-poprawiony-161126-201126-v2",
         "jadlospis-16112026-20112026",
         "jadlospis161126-201126",
+        "161126---201126---z-przyczyn-niezaleznych-od-intendenta-jadlospis-moze-ulec-zmianie",
     ],
 )
 def test_finds_menu_link_whatever_words_surround_dates(slug: str) -> None:
